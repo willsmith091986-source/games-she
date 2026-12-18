@@ -1,0 +1,62 @@
+/* Minigame: chạm 1 trong 6 ô, ô đó mở ra quà của chính nó, tỉ lệ trúng 100% */
+.mg{padding-block:clamp(48px,7vw,86px);position:relative}
+.mg-head{justify-items:center;text-align:center;max-width:560px;margin:0 auto}
+.mg-head .kicker{color:#862f21}
+.mg-head p{max-width:46ch}
+
+.mg-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:580px;margin:34px auto 0;position:relative;z-index:1}
+.tile{appearance:none;border:0;background:none;padding:0;cursor:pointer;aspect-ratio:1;perspective:900px;font:inherit}
+.tile:focus-visible{outline:3px solid #a84322;outline-offset:4px;border-radius:8px}
+.tile-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.9,.32,1.18)}
+.tile.flipped .tile-inner{transform:rotateY(180deg)}
+.tile-face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;border-radius:12px;border:1px solid var(--edge)}
+.tile-front{background:linear-gradient(155deg,#ffe8ac,#ffd33c);padding:22%}
+.tile-front img{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 4px #30201633)}
+.tile:not(.flipped) .tile-front{animation:tilePulse 2.6s ease-in-out infinite}
+.tile:nth-child(2):not(.flipped) .tile-front{animation-delay:.15s}
+.tile:nth-child(3):not(.flipped) .tile-front{animation-delay:.3s}
+.tile:nth-child(4):not(.flipped) .tile-front{animation-delay:.45s}
+.tile:nth-child(5):not(.flipped) .tile-front{animation-delay:.6s}
+.tile:nth-child(6):not(.flipped) .tile-front{animation-delay:.75s}
+.tile-back{background:#fff8e9;transform:rotateY(180deg);flex-direction:column;gap:8px;padding:10%;text-align:center}
+.tile-prize-img{width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b3,#f1cb74 70%,#d9a84a);display:block;position:relative;box-shadow:inset 0 0 0 2px #fff6df}
+.tile-prize-img::before{content:"🎁";font-size:1.6rem;position:absolute;inset:0;display:grid;place-items:center}
+.tile-prize-img[data-has-img="1"]{background-size:cover;background-position:center}
+.tile-prize-img[data-has-img="1"]::before{display:none}
+.tile-prize-name{font-size:.78rem;font-weight:700;line-height:1.25}
+.mg-hint{text-align:center;margin:16px auto 0;max-width:none;font-size:.92rem;font-weight:700;color:#674934}
+
+@keyframes tilePulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}50%{transform:scale(1.055);filter:drop-shadow(0 0 9px #ffd33c9e)}}
+
+.mg-result{margin:34px auto 0;max-width:460px;padding:28px 24px;border-radius:12px;background:#fff8e9;border:1px solid var(--edge);text-align:center;display:grid;gap:14px;justify-items:center;position:relative;z-index:1;animation:resultPop .5s cubic-bezier(.22,.8,.32,1.1) both}
+.mg-result[hidden]{display:none}
+.mg-result-badge{font-weight:800;letter-spacing:.03em;color:#862f21}
+.mg-result-prize{display:grid;justify-items:center;gap:10px}
+.mg-result-img{width:92px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b3,#f1cb74 70%,#d9a84a);position:relative;box-shadow:0 10px 22px #30201633,inset 0 0 0 3px #fff6df}
+.mg-result-img::before{content:"🎁";font-size:2.2rem;position:absolute;inset:0;display:grid;place-items:center}
+.mg-result-img[data-has-img="1"]{background-size:cover;background-position:center}
+.mg-result-img[data-has-img="1"]::before{display:none}
+.mg-result p{font-size:.92rem;color:#674934}
+@keyframes resultPop{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+
+.mg-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+
+@media(max-width:599px){
+ .mg-board{gap:12px;max-width:360px}
+ .tile-back{gap:5px}
+ .tile-prize-name{font-size:.68rem}
+}
+
+.redeem-steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px;max-width:640px}
+.redeem-steps li{display:flex;gap:14px;align-items:flex-start}
+.step-no{flex:none;width:32px;height:32px;border-radius:50%;background:#432b21;color:#fff4d9;display:grid;place-items:center;font-weight:800;font-size:.92rem}
+.redeem-steps li div{padding-top:3px}
+.redeem mark{background:#ffe9b3;color:#432b21;padding:0 4px;border-radius:3px;font-style:normal}
+.redeem .note{margin-top:18px}
+
+@media(prefers-reduced-motion:reduce){
+ .tile-inner{transition:transform .2s linear}
+ .tile:not(.flipped) .tile-front{animation:none}
+ .mg-result{animation:none}
+ .mg-fx{display:none}
+}

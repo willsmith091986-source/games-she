@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<!-- SHE Chocolate — Minigame hội chợ Tết. Lật 1 trong 6 ô, tỉ lệ trúng 100%, phần thưởng chọn ngẫu nhiên trong danh sách PRIZES (assets/minigame.js). Ảnh quà thật sẽ được bổ sung sau — hiện đang dùng placeholder hộp quà. -->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SHE Chocolate · Exploring Days</title>
+    <link rel="stylesheet" href="./assets/site.css">
+    <link rel="stylesheet" href="./assets/minigame.css">
+</head>
+
+<body id="top">
+    <header>
+        <div class="wrap bar"><a class="wordmark" href="#top"><img src="./assets/images/she-logo.svg"
+                    alt="SHE Chocolate"></a>
+            <nav aria-label="Điều hướng"><a href="#minigame">Minigame</a><a href="#doi-qua">Đổi quà</a></nav>
+        </div>
+    </header>
+    <main>
+
+        <section class="hero" aria-labelledby="title">
+            <div class="wrap">
+                <div class="hero-text stack">
+                    <div class="kicker">SHE Chocolate · Exploring Days</div><svg class="signature" viewBox="0 0 96 20"
+                        aria-hidden="true">
+                        <g xmlns="http://www.w3.org/2000/svg">
+                            <g fill="currentColor">
+                                <path d="M0 0H44L45 4L42 8L45 12L41 16L44 20H0Z"></path>
+                                <path d="M51 0H96V20H50L47 16L51 12L48 8L51 4Z"></path>
+                            </g>
+                        </g>
+                    </svg>
+                    <h1 id="title">Lật một ô,<br>nhận một quà</h1>
+                    <p>Ghé gian hàng SHE Chocolate tại sự kiện, chạm một ô bất kỳ để mở hộp quà may mắn dành riêng cho bạn!
+                    </p>
+                    <div class="actions"><a class="btn primary" href="#minigame">Chơi ngay</a><a class="btn"
+                            href="#doi-qua">Cách đổi quà</a></div>
+                </div>
+                <video class="hero-art hero-video" width="1920" height="1080" autoplay muted loop playsinline preload="auto"
+                    poster="https://tetnhashe.shechocolate.com.vn/assets/images/hero-mo-qua-poster.jpg"
+                    aria-label="Cô SHE áo vàng mở hộp quà Tết bên bàn trà" src="https://tetnhashe.shechocolate.com.vn/assets/images/hero-mo-qua.mp4"></video>
+            </div>
+        </section>
+        <section class="wrap mg" id="minigame" aria-labelledby="mg-title">
+            <div class="mg-head stack reveal">
+                <div class="kicker">Minigame may mắn</div>
+                <h2 id="mg-title">Lật ô, nhận quà liền tay</h2>
+                <p>Chạm vào 1 trong 6 ô bên dưới. Ô nào cũng có quà — chạm là trúng!</p>
+            </div>
+
+            <div class="mg-board reveal" id="mgBoard" role="group" aria-label="Bàn cờ 6 ô quà">
+                <button class="tile" type="button" data-tile="0" aria-label="Mở ô quà số 1">
+                    <span class="tile-inner">
+                        <span class="tile-face tile-front"><img src="./assets/images/she-logo.svg" alt=""></span>
+                        <span class="tile-face tile-back"><span class="tile-prize-img" aria-hidden="true"></span><span
+                                class="tile-prize-name"></span></span>
+                    </span>
+                </button>
+                <button class="tile" type="button" data-tile="1" aria-label="Mở ô quà số 2">
+                    <span class="tile-inner">
+                        <span class="tile-face tile-front"><img src="./assets/images/she-logo.svg" alt=""></span>
+                        <span class="tile-face tile-back"><span class="tile-prize-img" aria-hidden="true"></span><span
+                                class="tile-prize-name"></span></span>
+                    </span>
+                </button>
+                <button class="tile" type="button" data-tile="2" aria-label="Mở ô quà số 3">
+                    <span class="tile-inner">
+                        <span class="tile-face tile-front"><img src="./assets/images/she-logo.svg" alt=""></span>
+                        <span class="tile-face tile-back"><span class="tile-prize-img" aria-hidden="true"></span><span
+                                class="tile-prize-name"></span></span>
+                    </span>
+                </button>
+                <button class="tile" type="button" data-tile="3" aria-label="Mở ô quà số 4">
+                    <span class="tile-inner">
+                        <span class="tile-face tile-front"><img src="./assets/images/she-logo.svg" alt=""></span>
+                        <span class="tile-face tile-back"><span class="tile-prize-img" aria-hidden="true"></span><span
+                                class="tile-prize-name"></span></span>
+                    </span>
+                </button>
+                <button class="tile" type="button" data-tile="4" aria-label="Mở ô quà số 5">
+                    <span class="tile-inner">
+                        <span class="tile-face tile-front"><img src="./assets/images/she-logo.svg" alt=""></span>
+                        <span class="tile-face tile-back"><span class="tile-prize-img" aria-hidden="true"></span><span
+                                class="tile-prize-name"></span></span>
+                    </span>
+                </button>
+                <button class="tile" type="button" data-tile="5" aria-label="Mở ô quà số 6">
+                    <span class="tile-inner">
+                        <span class="tile-face tile-front"><img src="./assets/images/she-logo.svg" alt=""></span>
+                        <span class="tile-face tile-back"><span class="tile-prize-img" aria-hidden="true"></span><span
+                                class="tile-prize-name"></span></span>
+                    </span>
+                </button>
+            </div>
+            <p class="mg-hint" id="mgHint">Chạm vào 1 ô bất kỳ để mở quà</p>
+
+            <div class="mg-result" id="mgResult" hidden>
+                <div class="mg-result-badge">🎉 Chúc mừng bạn</div>
+                <div class="mg-result-prize">
+                    <span class="mg-result-img" id="mgResultImg" aria-hidden="true"></span>
+                    <h3 id="mgResultName">Tên quà</h3>
+                </div>
+                <p>Chụp lại màn hình này rồi xem hướng dẫn đổi quà bên dưới nhé.</p>
+                <div class="actions">
+                    <a class="btn primary" href="#doi-qua">Xem cách đổi quà</a>
+                    <button class="btn" type="button" id="mgReplay">Chơi lại</button>
+                </div>
+            </div>
+
+            <canvas class="mg-fx" id="mgFx" aria-hidden="true"></canvas>
+        </section>
+
+        <section class="wholesale redeem" id="doi-qua" aria-labelledby="redeem-title">
+            <div class="wrap reveal">
+                <div class="kicker">Hướng dẫn đổi quà</div>
+                <h2 id="redeem-title">Đổi quà trúng thưởng tại gian hàng</h2>
+                <p>Thực hiện 4 bước cực kỳ đơn giản dưới đây để nhận quà ngay tại gian hàng SHE Chocolate.</p>
+                <ol class="redeem-steps">
+                    <li><span class="step-no">1</span>
+                        <div><strong>Chơi minigame</strong> — Chơi game, chụp màn hình kết quả phần thưởng vừa trúng.</div>
+                    </li>
+                    <li><span class="step-no">2</span>
+                        <div><strong>Theo dõi Zalo OA “SHE Chocolate”</strong> — Nhấn “Quan tâm” SHE Chocolate trên Zalo OA để đủ điều kiện đổi quà.
+                        </div>
+                    </li>
+                    <li><span class="step-no">3</span>
+                        <div><strong>Đến khu vực đổi quà của SHE Chocolate</strong> — Đến khu vực đổi quà của SHE Chocolate trong khung giờ <mark>17:00 – 21:30</mark>, từ ngày <mark>25–27/12/2026</mark> tại sự kiện, đưa ảnh chụp màn hình minh chứng đã thực hiện bước 1 và bước 2.</div>
+                    </li>
+                    <li><span class="step-no">4</span>
+                        <div><strong>Nhận quà</strong> — Nhân viên SHE kiểm tra thông tin và trao phần quà tương ứng.</div>
+                    </li>
+                </ol>
+                <p class="note">Lưu ý: Mỗi lượt chơi chỉ được đổi 01 phần quà.</p>
+                <div class="actions b2b-actions"><a class="btn primary" href="https://zalo.me/863957683898792793">Theo dõi Zalo
+                        OA SHE Chocolate</a><a href="tel:+84903117271">Gọi 0903 117 271</a></div>
+            </div>
+        </section>
+
+    </main>
+    <script>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target) }
+                });
+            }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+            document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el) });
+        } else {
+            document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible') });
+        }
+    </script>
+    <script src="./assets/minigame.js"></script>
+    <footer>
+        <div class="wrap contact">
+            <div><a class="wordmark" href="#top"><img src="./assets/images/she-logo.svg" alt="SHE Chocolate"></a><svg
+                    class="signature" viewBox="0 0 96 20" aria-hidden="true">
+                    <g xmlns="http://www.w3.org/2000/svg">
+                        <g fill="currentColor">
+                            <path d="M0 0H44L45 4L42 8L45 12L41 16L44 20H0Z" />
+                            <path d="M51 0H96V20H50L47 16L51 12L48 8L51 4Z" />
+                        </g>
+                    </g>
+                </svg></div>
+            <div>
+                <h2>Liên hệ SHE</h2>
+                <address>Số 69 KDC Nam Thịnh, khu phố Bình Đường 3, phường Dĩ An, Thành phố Hồ Chí Minh, Việt Nam
+                </address>
+                <p>Tel (+84) 02743 794 751 · Hotline <a href="tel:+84903117271">0903 117 271</a></p>
+                <p><a href="mailto:info@shechocolate.com.vn">info@shechocolate.com.vn</a></p>
+            </div>
+            <nav aria-label="Kênh liên hệ"><a href="https://zalo.me/0903117271">Zalo</a><a
+                    href="https://shechocolate.com.vn">Website</a><a
+                    href="https://www.facebook.com/shechocolate.com.vn">Facebook</a><a
+                    href="https://www.tiktok.com/@quatang_socola">TikTok</a></nav>
+        </div>
+    </footer>
+</body>
+
+</html>
